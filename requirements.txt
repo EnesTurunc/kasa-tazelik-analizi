@@ -5,3 +5,10 @@ scikit-image
 pillow
 ipywidgets
 ultralytics
+torch
+fastapi
+uvicorn
+segno
+cryptography
+torchvision
+pyarrow

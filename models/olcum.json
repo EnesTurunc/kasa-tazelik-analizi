@@ -1,0 +1,59 @@
+{
+ "test": {
+  "dogruluk": 0.95,
+  "curugu_yakalama": 0.925,
+  "tazeyi_tanima": 0.975,
+  "adet": 640
+ },
+ "sicaklik": 0.8,
+ "tur": {
+  "apple": {
+   "dogruluk": 1.0,
+   "curugu_yakalama": 1.0,
+   "tazeyi_tanima": 1.0,
+   "adet": 80
+  },
+  "banana": {
+   "dogruluk": 0.9875,
+   "curugu_yakalama": 1.0,
+   "tazeyi_tanima": 0.975,
+   "adet": 80
+  },
+  "grape": {
+   "dogruluk": 0.8625,
+   "curugu_yakalama": 0.75,
+   "tazeyi_tanima": 0.975,
+   "adet": 80
+  },
+  "guava": {
+   "dogruluk": 0.975,
+   "curugu_yakalama": 0.95,
+   "tazeyi_tanima": 1.0,
+   "adet": 80
+  },
+  "jujube": {
+   "dogruluk": 0.95,
+   "curugu_yakalama": 0.9,
+   "tazeyi_tanima": 1.0,
+   "adet": 80
+  },
+  "orange": {
+   "dogruluk": 0.9625,
+   "curugu_yakalama": 0.975,
+   "tazeyi_tanima": 0.95,
+   "adet": 80
+  },
+  "pomegranate": {
+   "dogruluk": 0.95,
+   "curugu_yakalama": 0.975,
+   "tazeyi_tanima": 0.925,
+   "adet": 80
+  },
+  "strawberry": {
+   "dogruluk": 0.9125,
+   "curugu_yakalama": 0.85,
+   "tazeyi_tanima": 0.975,
+   "adet": 80
+  }
+ }
+}

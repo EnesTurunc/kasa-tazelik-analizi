@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasa Tazelik</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <h1>Kasa Tazelik</h1>
+  <nav role="tablist">
+    <button role="tab" data-sekme="canli" aria-selected="true">Canlı tarama</button>
+    <button role="tab" data-sekme="foto" aria-selected="false">Fotoğraf</button>
+    <button role="tab" data-sekme="gecmis" aria-selected="false">Geçmiş</button>
+  </nav>
+  <button id="telefonDugme" hidden>Telefonla bağlan</button>
+</header>
+<main>
+  <section id="canli" class="calisma">
+    <div>
+      <div class="sahne" id="sahne">
+        <video id="video" playsinline muted></video>
+        <canvas id="katman"></canvas>
+        <p class="bos" id="kameraBos">Kamerayı açıp kasayı kadraja alın.</p>
+      </div>
+      <div class="araclar">
+        <button class="ana" id="kameraDugme">Kamerayı aç</button>
+        <button id="canliKaydet" disabled>Sonucu kaydet</button>
+        <label class="secenek"><input type="checkbox" id="tekUrun"> Tek ürün</label>
+        <select id="kameraSec" aria-label="Kamera seçimi" hidden></select>
+      </div>
+    </div>
+    <aside class="sonuc" id="canliSonuc" aria-live="polite"></aside>
+  </section>
+
+  <section id="foto" class="calisma" hidden>
+    <div>
+      <label class="sahne birak" id="birak">
+        <img id="fotoResim" alt="Analiz sonucu" hidden>
+        <p class="bos" id="fotoBos">Fotoğrafı buraya bırakın veya seçmek için tıklayın.</p>
+        <input type="file" id="dosya" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <div class="araclar">
+        <button id="fotoKaydet" disabled>Sonucu kaydet</button>
+        <label class="secenek"><input type="checkbox" id="tekFoto"> Tek ürün</label>
+        <span class="ornekler" id="ornekler">Örnek kasalar:</span>
+      </div>
+      <h2 id="adimBaslik" hidden>Görüntü işleme adımları</h2>
+      <div class="adimlar" id="adimlar"></div>
+    </div>
+    <aside class="sonuc" id="fotoSonuc" aria-live="polite"></aside>
+  </section>
+
+  <section id="gecmis" hidden>
+    <div class="araclar ust"><h2>Kayıtlar</h2><a class="dugme" href="/api/rapor.csv">CSV indir</a></div>
+    <div class="tablo"><table>
+      <thead><tr><th>Görüntü</th><th>Zaman</th><th>Kaynak</th><th>Karar</th><th>Skor</th><th>Çürük alan</th><th>Çürük ürün</th><th></th></tr></thead>
+      <tbody id="satirlar"></tbody>
+    </table></div>
+    <p id="kayitYok" class="soluk" hidden>Henüz kayıt yok. Canlı tarama veya fotoğraf sonucunu kaydedin.</p>
+  </section>
+</main>
+<dialog id="telefonPencere" aria-labelledby="telefonBaslik">
+  <h2 id="telefonBaslik">Telefonla bağlan</h2>
+  <img id="qr" alt="Telefonda siteyi açan QR kod">
+  <ol>
+    <li>Telefonu bilgisayarla aynı Wi-Fi ağına bağlayın.</li>
+    <li>QR kodu telefonun kamerasıyla okutun.</li>
+    <li>Telefon güvenlik uyarısı gösterir. Adres <b id="qrAdres"></b> ise Gelişmiş bölümünden devam edin.</li>
+    <li>Kamera izni verin.</li>
+  </ol>
+  <form method="dialog"><button class="ana">Kapat</button></form>
+</dialog>
+<div id="bildirim" role="status" hidden></div>
+<script src="uygulama.js"></script>
+</body>
+</html>
